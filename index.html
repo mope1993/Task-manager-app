@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A beautiful, modern task manager app to organize your daily tasks with categories, priorities, and due dates.">
+  <title>Taskflow — Smart Task Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient background blobs -->
+  <div class="ambient-bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+              <rect x="2" y="2" width="10" height="10" rx="3" fill="url(#g1)" />
+              <rect x="16" y="2" width="10" height="10" rx="3" fill="url(#g2)" opacity="0.6" />
+              <rect x="2" y="16" width="10" height="10" rx="3" fill="url(#g2)" opacity="0.6" />
+              <rect x="16" y="16" width="10" height="10" rx="3" fill="url(#g1)" />
+              <defs>
+                <linearGradient id="g1" x1="0" y1="0" x2="28" y2="28">
+                  <stop stop-color="#a78bfa" />
+                  <stop offset="1" stop-color="#6d28d9" />
+                </linearGradient>
+                <linearGradient id="g2" x1="0" y1="0" x2="28" y2="28">
+                  <stop stop-color="#818cf8" />
+                  <stop offset="1" stop-color="#4f46e5" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h1 class="logo-text">Taskflow</h1>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <ul class="nav-list">
+          <li>
+            <button class="nav-item active" data-filter="all" id="nav-all">
+              <svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a8 8 0 100 16 8 8 0 000-16zM6.5 9.5a1 1 0 112 0 1 1 0 01-2 0zm5 0a1 1 0 112 0 1 1 0 01-2 0zM7 13s1.5 2 3 2 3-2 3-2" stroke="currentColor" fill="none" stroke-width="1.2" stroke-linecap="round"/></svg>
+              <span>All Tasks</span>
+              <span class="nav-badge" id="badge-all">0</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item" data-filter="today" id="nav-today">
+              <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M3 8h14M7 2v4M13 2v4"/></svg>
+              <span>Today</span>
+              <span class="nav-badge" id="badge-today">0</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item" data-filter="upcoming" id="nav-upcoming">
+              <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 2a8 8 0 100 16 8 8 0 000-16z"/><path d="M10 6v4l3 2"/></svg>
+              <span>Upcoming</span>
+              <span class="nav-badge" id="badge-upcoming">0</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item" data-filter="completed" id="nav-completed">
+              <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 10l3 3 5-6"/><circle cx="10" cy="10" r="8"/></svg>
+              <span>Completed</span>
+              <span class="nav-badge" id="badge-completed">0</span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="nav-divider"></div>
+        <h3 class="nav-section-title">Categories</h3>
+        <ul class="nav-list" id="category-nav">
+          <li>
+            <button class="nav-item" data-filter="category-personal" id="nav-personal">
+              <span class="category-dot" style="background: #f472b6"></span>
+              <span>Personal</span>
+              <span class="nav-badge" id="badge-personal">0</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item" data-filter="category-work" id="nav-work">
+              <span class="category-dot" style="background: #60a5fa"></span>
+              <span>Work</span>
+              <span class="nav-badge" id="badge-work">0</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item" data-filter="category-health" id="nav-health">
+              <span class="category-dot" style="background: #34d399"></span>
+              <span>Health</span>
+              <span class="nav-badge" id="badge-health">0</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item" data-filter="category-learning" id="nav-learning">
+              <span class="category-dot" style="background: #fbbf24"></span>
+              <span>Learning</span>
+              <span class="nav-badge" id="badge-learning">0</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="progress-card">
+          <div class="progress-info">
+            <span class="progress-label">Today's Progress</span>
+            <span class="progress-value" id="progress-value">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <span class="progress-detail" id="progress-detail">0 of 0 tasks done</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </button>
+        <div class="search-wrapper" id="search-wrapper">
+          <svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg>
+          <input type="text" class="search-input" id="search-input" placeholder="Search tasks..." aria-label="Search tasks">
+        </div>
+        <div class="top-bar-actions">
+          <button class="btn-icon" id="btn-sort" aria-label="Sort tasks" title="Sort tasks">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 5h14M5 10h10M7 15h6"/></svg>
+          </button>
+          <div class="sort-dropdown" id="sort-dropdown">
+            <button class="sort-option active" data-sort="newest">Newest first</button>
+            <button class="sort-option" data-sort="oldest">Oldest first</button>
+            <button class="sort-option" data-sort="priority">Priority</button>
+            <button class="sort-option" data-sort="due-date">Due date</button>
+            <button class="sort-option" data-sort="alphabetical">A — Z</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Area -->
+      <section class="content-area" id="content-area">
+        <div class="content-header">
+          <div>
+            <h2 class="content-title" id="content-title">All Tasks</h2>
+            <p class="content-subtitle" id="content-subtitle">Manage and organize everything in one place</p>
+          </div>
+          <button class="btn-add-task" id="btn-add-task">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"/></svg>
+            <span>Add Task</span>
+          </button>
+        </div>
+
+        <!-- Task List -->
+        <div class="task-list" id="task-list">
+          <!-- Tasks rendered by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="empty-state" style="display: none;">
+          <div class="empty-icon">
+            <svg viewBox="0 0 80 80" fill="none">
+              <circle cx="40" cy="40" r="36" stroke="url(#eg)" stroke-width="2" stroke-dasharray="6 4" opacity="0.4"/>
+              <path d="M30 40h20M40 30v20" stroke="url(#eg)" stroke-width="2.5" stroke-linecap="round"/>
+              <defs><linearGradient id="eg" x1="10" y1="10" x2="70" y2="70"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs>
+            </svg>
+          </div>
+          <h3 class="empty-title" id="empty-title">No tasks yet</h3>
+          <p class="empty-subtitle">Click "Add Task" to create your first task</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal Overlay -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="task-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-title">New Task</h2>
+        <button class="modal-close" id="modal-close" aria-label="Close modal">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z"/></svg>
+        </button>
+      </div>
+      <form class="modal-form" id="task-form">
+        <div class="form-group">
+          <label class="form-label" for="task-title-input">Task Title</label>
+          <input type="text" class="form-input" id="task-title-input" placeholder="What needs to be done?" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="task-description-input">Description</label>
+          <textarea class="form-input form-textarea" id="task-description-input" placeholder="Add details about this task..." rows="3"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="task-category-input">Category</label>
+            <select class="form-select" id="task-category-input">
+              <option value="personal">Personal</option>
+              <option value="work">Work</option>
+              <option value="health">Health</option>
+              <option value="learning">Learning</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="task-priority-input">Priority</label>
+            <select class="form-select" id="task-priority-input">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+              <option value="urgent">Urgent</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="task-due-input">Due Date</label>
+          <input type="date" class="form-input" id="task-due-input">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="btn-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btn-save">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"/></svg>
+            Create Task
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div class="modal-overlay" id="delete-overlay">
+    <div class="modal modal-sm" id="delete-modal" role="dialog" aria-modal="true">
+      <div class="delete-modal-content">
+        <div class="delete-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+          </svg>
+        </div>
+        <h3>Delete Task?</h3>
+        <p>This action cannot be undone.</p>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" id="btn-delete-cancel">Cancel</button>
+          <button class="btn btn-danger" id="btn-delete-confirm">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
